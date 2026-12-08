@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Keyboard
+Name[zh_CN]=键盘
+Comment=Full-screen text input
+Exec=/usr/bin/app_keyboard -b WAYLAND -f
+TryExec=/usr/bin/app_keyboard
+Icon=/usr/share/icons/hicolor/256x256/apps/app-keyboard.png
+Terminal=false
+StartupNotify=false
+Categories=Utility;TextEditor;

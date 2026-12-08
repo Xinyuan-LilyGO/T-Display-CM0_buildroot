@@ -1,0 +1,8 @@
+# Paths exported by the kernel BQ25896/BQ27220 power_supply drivers.
+BQ27220_PATH=/sys/class/power_supply/bq27220-0
+BQ25896_PATH=/sys/class/power_supply/bq25890-charger-0
+# Shutdown threshold in mV; the kernel voltage_now value is converted from uV.
+LOW_BATTERY_MV=3600
+# Require this many consecutive low readings to avoid transient shutdowns.
+LOW_BATTERY_SAMPLES=3
+SAMPLE_INTERVAL_SEC=5

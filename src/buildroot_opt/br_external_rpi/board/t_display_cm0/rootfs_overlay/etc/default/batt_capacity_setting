@@ -1,0 +1,7 @@
+# BQ27220 battery capacity, in mAh.
+# Copy this file to /etc/default/batt_capacity_setting and edit the value for
+# each device before starting batt_capacity_setting.service.
+CAPACITY_MAH=10000
+# Retry a failed I2C/capacity update automatically.
+CAPACITY_SETTING_RETRIES=3
+

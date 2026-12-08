@@ -1,0 +1,14 @@
+[Unit]
+Description=LILYGO keyboard FN daemon
+After=local-fs.target systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/modprobe uinput
+ExecStartPre=/bin/sh -c 'test -c /dev/uinput'
+ExecStart=/usr/local/bin/keyboard_lilygo
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

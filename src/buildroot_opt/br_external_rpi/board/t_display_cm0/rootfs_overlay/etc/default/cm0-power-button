@@ -1,0 +1,9 @@
+# Linux GPIO character device containing BCM GPIO16 on this carrier.
+GPIO_CHIP=/dev/gpiochip0
+
+# BCM GPIO number connected to GEK100 INT.
+BUTTON_GPIO=16
+
+# GEK100 INT is approximately 8 Hz. 25 rising edges span about 3 seconds.
+REQUIRED_PULSES=25
+MAX_GAP_MS=300

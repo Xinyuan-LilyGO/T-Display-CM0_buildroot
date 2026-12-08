@@ -1,0 +1,7 @@
+Package: app-template
+Version: 1.0.1
+Architecture: arm
+Maintainer: LILYGO
+Section: utility
+Priority: optional
+Description: LVGL application template with responsive portrait and landscape layouts

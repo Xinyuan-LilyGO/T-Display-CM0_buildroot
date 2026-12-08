@@ -1,0 +1,10 @@
+Sunny Steps sample music
+
+Sunny Steps is an original synthesized instrumental created for app_music.
+It contains no third-party melody, recording, performance, or audio sample.
+
+To the extent possible under law, this work is dedicated to the public domain
+under CC0 1.0 Universal. You may copy, modify, distribute, perform, and use it
+commercially without permission or attribution.
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

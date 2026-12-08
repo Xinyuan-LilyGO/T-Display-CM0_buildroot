@@ -1,0 +1,13 @@
+[Unit]
+Description=Expand root filesystem to fill the SD card
+After=local-fs.target
+Before=multi-user.target
+ConditionPathExists=/dev/mmcblk0p2
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/resize-rootfs.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=WPA supplicant for wlan0
+Wants=sys-subsystem-net-devices-wlan0.device
+After=dbus.service sys-subsystem-net-devices-wlan0.device
+Before=network.target
+
+[Service]
+Type=dbus
+BusName=fi.w1.wpa_supplicant1
+ExecStart=/usr/sbin/wpa_supplicant -u -Dnl80211 -iwlan0 -c/etc/wpa_supplicant.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

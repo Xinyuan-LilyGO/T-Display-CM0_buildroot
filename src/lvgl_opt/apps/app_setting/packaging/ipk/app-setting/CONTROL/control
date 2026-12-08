@@ -1,0 +1,7 @@
+Package: app-setting
+Version: 1.0.32
+Architecture: arm
+Maintainer: LILYGO
+Section: admin
+Priority: optional
+Description: Maximized LVGL Wi-Fi, Bluetooth and device settings application

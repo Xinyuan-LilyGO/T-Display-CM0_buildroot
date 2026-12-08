@@ -1,0 +1,7 @@
+Package: app-cellular
+Version: 1.0.1
+Architecture: arm
+Maintainer: LILYGO
+Section: utility
+Priority: optional
+Description: LVGL SIM card and cellular modem reader

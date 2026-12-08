@@ -1,0 +1,5 @@
+build*/
+.validation/
+tests/build*/
+packaging/ipk/dist/
+packaging/ipk/app-lora-radio/usr/bin/

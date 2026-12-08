@@ -1,0 +1,31 @@
+From: Local T-Display CM0 integration
+Subject: [PATCH] Keep GPIO chip ownership until LinuxGPIOPin destruction
+
+Base framework-portduino: 0fdf803bc0b4e5977891a8e07b44b659d9c205b5
+
+Both libgpiod v2 getLine overloads closed the chip but retained its pointer.
+The destructor later closed the same freed chip a second time. Keep the
+chip alive until the existing destructor releases the line and chip.
+The libgpiod v1 branch is unchanged. This does not fix radio init or CAD.
+
+diff --git a/cores/portduino/linux/gpio/LinuxGPIOPin.cpp b/cores/portduino/linux/gpio/LinuxGPIOPin.cpp
+--- a/cores/portduino/linux/gpio/LinuxGPIOPin.cpp
++++ b/cores/portduino/linux/gpio/LinuxGPIOPin.cpp
+@@ -129,7 +129,7 @@
+ 	gpiod_request_config_free(req_cfg);
+ 	gpiod_line_config_free(line_cfg);
+ 	gpiod_line_settings_free(settings);
+-	gpiod_chip_close(chip);
++	// Keep chip owned by LinuxGPIOPin; its destructor closes it once.
+ 	return line;
+ 
+ 
+@@ -204,7 +204,7 @@
+ 	gpiod_request_config_free(req_cfg);
+ 	gpiod_line_config_free(line_cfg);
+ 	gpiod_line_settings_free(settings);
+-	gpiod_chip_close(chip);
++	// Keep chip owned by LinuxGPIOPin; its destructor closes it once.
+ 	return line;
+ #else
+ 	auto line = gpiod_chip_get_line(chip, linuxPinNum);

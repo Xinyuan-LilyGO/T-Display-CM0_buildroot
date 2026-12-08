@@ -1,0 +1,7 @@
+Package: app-usb-speed
+Version: 1.0.7
+Architecture: arm
+Maintainer: LILYGO
+Section: utility
+Priority: optional
+Description: LVGL USB storage sequential read and write benchmark

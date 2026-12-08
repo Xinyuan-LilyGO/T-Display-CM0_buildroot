@@ -1,0 +1,6 @@
+config BR2_PACKAGE_WESTON_IDLE_POWER
+	bool "weston idle power hook"
+	depends on BR2_PACKAGE_WESTON
+	help
+	  Install only idle-power.so. It sends nonblocking idle/active
+	  notifications to a separately installed idle-power service.

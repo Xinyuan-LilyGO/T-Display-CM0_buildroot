@@ -1,0 +1,14 @@
+[Unit]
+Description=Keyboard and touchscreen haptic feedback
+Requires=keyboard_lilygo.service
+After=systemd-udev-settle.service keyboard_lilygo.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/haptic-daemon
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Music
+Name[zh_CN]=音乐
+Comment=LVGL music player
+Exec=/usr/bin/app_music -b WAYLAND -m
+TryExec=/usr/bin/app_music
+Icon=/usr/share/icons/hicolor/256x256/apps/app-music.png
+Terminal=false
+StartupNotify=false
+Categories=AudioVideo;Audio;Player;

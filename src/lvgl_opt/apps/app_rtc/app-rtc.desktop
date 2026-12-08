@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=RTC
+Comment=Hardware clock, date and system time synchronization
+Exec=app_rtc -b WAYLAND -m
+TryExec=app_rtc
+Icon=app-rtc
+Terminal=false
+Categories=System;Utility;

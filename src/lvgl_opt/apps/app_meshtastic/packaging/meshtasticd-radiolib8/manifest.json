@@ -1,0 +1,164 @@
+{
+  "firmware_commit": "d5f16191ca28b01b5024f590f04a67f25d66f1b1",
+  "radiolib_commit": "72be77dafe64ed10d8ade01b59744f684accf21c",
+  "framework_commit": "0fdf803bc0b4e5977891a8e07b44b659d9c205b5",
+  "firmware": [
+    {
+      "path": "src/mesh/RadioLibInterface.cpp",
+      "accept": [
+        "bc339bdaf13052aad65b0c664a3270a0705c757ff464e95d85d946ec62f81229"
+      ],
+      "sha256": "23050ba85e7a600e0a5e62381cb9fe1dd05404f640c10ef1ed74689fa85254a7"
+    },
+    {
+      "path": "src/mesh/RadioLibInterface.h",
+      "accept": [
+        "262533cb43e7f8ec144f9b0a71098ed3d14a285f5dc170eb6505e1cb93e68c0e"
+      ],
+      "sha256": "84aaa9e2a935f7796b2dcd48fd5372ffec53ee8a656ad8ecb7e7325c6beaafd0"
+    },
+    {
+      "path": "src/mesh/LR20x0Interface.cpp",
+      "accept": [
+        "8a647392396fd5d5002cdf79aaf6d5ee64cc9f40fc6876836fbb9a2887a1ce1e",
+        "b0ac31b417ccab9362e9c35df2173f08400967c5703513fdab6b0b40f2a3d89f"
+      ],
+      "sha256": "b40d5592c00ebce4a387eae5ce99123825530a8cd2509df3ada078bc972baaef"
+    },
+    {
+      "path": "src/mesh/LR20x0Interface.h",
+      "accept": [
+        "14b481887d8465ac0224f08bf20fa58a80d0a9459617072aa8765ff96685791f",
+        "7050227c7418ed48d75093dd770ac914510e529fe9c5b4213a41349566ea42bf"
+      ],
+      "sha256": "7050227c7418ed48d75093dd770ac914510e529fe9c5b4213a41349566ea42bf"
+    },
+    {
+      "path": "src/mesh/PhoneAPI.cpp",
+      "accept": [
+        "f8024d233a53d70e1f22819bb6e6bd541b020d7fca13e07fd44d948c54c7aab8"
+      ],
+      "sha256": "d7e7dff131fabe196d6f3938b93f2a9c77b43b0d35b1e36c64d3723f3021cf62"
+    },
+    {
+      "path": "src/mesh/MeshService.h",
+      "accept": [
+        "009840d4a5a54d7359aeb59482b1bd4571f2ae1653c0f568ce1ef6f071d4d7fb"
+      ],
+      "sha256": "300189d253a836acc0c1880ac0f72b735b9afcdd23d274f06efd8f20ccd68d6b"
+    },
+    {
+      "path": "src/mesh/RadioInterface.cpp",
+      "accept": [
+        "c35915a056695b6cd471c30f1d103b731033f7ede157fbbcb67cd82d4ef63a9f"
+      ],
+      "sha256": "c53e75e659eaf8245405241b9c10ba0c0aa9041437d77421da44d954ef4d1ceb"
+    },
+    {
+      "path": "src/platform/portduino/USBHal.h",
+      "accept": [
+        "05512d504f27d79f2090249dd8427972d49fa22d6c5a5fd3ec25bb5babec3acd"
+      ],
+      "sha256": "81f2dd6740286a274e9e70faee8f579a575ba1e83d7b804f751003bacbc0f34c"
+    },
+    {
+      "path": "src/mesh/RadioLibCompat.h",
+      "accept": [
+        null
+      ],
+      "sha256": "9953c1a19edffcbae875effc29867a349a60816c819707836ba2a9081c7be6c7"
+    },
+    {
+      "path": "variants/native/portduino-buildroot-radiolib8/platformio.ini",
+      "accept": [
+        null
+      ],
+      "sha256": "801eb6ec23eefed0afd1fdc0ea02fcce893b10af6d73b82a11918a48e34148fe"
+    },
+    {
+      "path": "bin/radiolib8-dependencies.py",
+      "accept": [
+        null,
+        "9275b011bb69df68a7833aa13bbaad2275630339a7642add27e344818be08090"
+      ],
+      "sha256": "bac5fb2cb5994d38a32065b86d7c2d694161d3c8fad72bd2c7ad8317955212e6"
+    },
+    {
+      "path": "src/modules/DMShell.cpp",
+      "accept": [
+        "e50bcb6a67cb03e82e5625812a784a1fbf838a24d5696407d330886ef8cec168"
+      ],
+      "sha256": "aeb6de28f94ea48a428a7f02c791e1312c00888200cc42dd6206dbf9882609fe"
+    },
+    {
+      "path": "src/platform/portduino/PortduinoGlue.cpp",
+      "accept": [
+        "7a7afa768d263d0fc5c5767565ef50b83d7d73f127719e4918f859c9d9f96664"
+      ],
+      "sha256": "30924cb277703f7a239ea464161ce0ef766888232cf334eac739ff3ab5f19fb4"
+    },
+    {
+      "path": "src/mesh/api/ServerAPI.cpp",
+      "accept": [
+        "41c3e9f1fc4628b55148c8746f37439d950be8d430f21b7fcff9556dd30a3ef1"
+      ],
+      "sha256": "c56d668ca8f1d923ce05ffceeae290bd9ced750cd7328e4e1e242742687b39ae"
+    }
+  ],
+  "version_properties_sha256": "c654658fd0a5f241bbcbf601d8f3f01ca30d746bc7e56011e70fdc14ee1bf8e4",
+  "framework": [
+    {
+      "path": "ArduinoCore-API/api/HardwareSPI.h",
+      "accept": [
+        "74e063fbca961fb351d6266fabcc47ba350990ac36389a83007f16faefba0bbe"
+      ],
+      "sha256": "7be157a72e51948ef9b1bf85400d014c2910b70d01e466b7a2c10d4f4e8fc9ed"
+    },
+    {
+      "path": "cores/portduino/linux/LinuxHardwareSPI.cpp",
+      "accept": [
+        "d28c11afbb24793034e5d66c09af8845e493a4e0e94e381b11f734bd6582efa0"
+      ],
+      "sha256": "e9d7425949f882066313ca89482b99d7542b19e6b67ca99920928dbcbafc5256"
+    },
+    {
+      "path": "cores/portduino/linux/gpio/LinuxGPIOPin.cpp",
+      "accept": [
+        "2b4f1c655e4896c656c131af62dce82608764cd4822f4b1442f7cc39ce156e89",
+        "afaae0e97afdb70465a5983cdbfee9ce393707aa31490dc4d689cab42a1ff5ea"
+      ],
+      "sha256": "5b2cc4406b1ba46b9244bf2163d24e4f8f79664326d305b6225b2b0e8833c8c0"
+    },
+    {
+      "path": "libraries/WiFi/src/WiFiClient.cpp",
+      "accept": [
+        "54119cab4e2c716ff6e5407deb8622ffb5bc4ef10047ac911524acfdf470e58a"
+      ],
+      "sha256": "0f913f5b84240b70e1f80938519ff687b482498f796649b64e29c8756acbc96e"
+    }
+  ],
+  "bundle_revision": 5,
+  "support_accept": {
+    "apply.py": [
+      "2da5b2b05cbad239acf4dc767e74bd0f3abb4ce44f858c34d3d54f06d72e8d4f",
+      "3ad61d12c9f3bca9d63358eec740e098a7ddbaa273992a6129780ec8a34da780",
+      "30c1eeedb1e9ebe64df098ac190397b9d925267c3cc0239d1b22a96277cbcb76"
+    ],
+    "manifest.json": [
+      "c33cf3b731923b9fa25fbf3296606e2fa2fe7af3f5810907045b9507c9e77aee",
+      "8d9ce1cb51ba06ac10e727fdab8c800c8bac3dd5018c48e2e2126d42aca64da8",
+      "6131a698b77589b3f5162b8c1902caa1b54b525f8c780961dc5e2ddfd9956985",
+      "e38f4d8bb3621a14f3596329cb5ba73ef81922d99440264bf35d750fe0f07a40"
+    ]
+  },
+  "radiolib": [
+    {
+      "path": "src/Module.cpp",
+      "accept": [
+        "84437d1dd2a3658bc52ac8507a893037d343f6b7777426967f1efa04e3ef2733"
+      ],
+      "sha256": "c74201b268eb0e3fe32357a63cef87db4d2eea5a8d55ade8de35aaddbb1140bb"
+    }
+  ],
+  "wifi_commit": "03e866d9f1fd64b58f46e53fb912ffcd8c35f531"
+}

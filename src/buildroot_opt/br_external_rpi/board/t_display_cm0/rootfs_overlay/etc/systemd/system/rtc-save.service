@@ -1,0 +1,11 @@
+[Unit]
+Description=Save Linux system time to hardware RTC
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/true
+ExecStop=/usr/bin/hwclock --systohc --utc
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

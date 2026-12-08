@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=GNSS
+Name[zh_CN]=卫星定位
+Comment=GNSS satellite positioning monitor
+Exec=/usr/bin/app_gnss -b WAYLAND
+TryExec=/usr/bin/app_gnss
+Icon=/usr/share/icons/hicolor/256x256/apps/app-gnss.png
+Terminal=false
+StartupNotify=false
+Categories=Utility;System;

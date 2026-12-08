@@ -1,0 +1,7 @@
+config BR2_PACKAGE_WESTON_ROTATE_CONTROL
+	bool "weston rotate control"
+	depends on BR2_PACKAGE_WESTON
+	help
+	  Install a Weston module and command-line client for changing an
+	  output transform at runtime without restarting the compositor.
+

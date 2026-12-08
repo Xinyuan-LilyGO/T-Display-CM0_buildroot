@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Recorder
+Name[zh_CN]=录音机
+Comment=Record and play microphone audio
+Comment[zh_CN]=录制和播放麦克风音频
+Exec=/usr/bin/app_record -b WAYLAND -m
+TryExec=/usr/bin/app_record
+Icon=app-record
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;

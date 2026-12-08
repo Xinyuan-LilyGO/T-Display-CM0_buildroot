@@ -1,0 +1,7 @@
+Package: app-lora-radio
+Version: 1.0.2
+Architecture: arm
+Maintainer: LILYGO
+Section: network
+Priority: optional
+Description: RadioLib LR2021 LoRa packet sender and receiver for the Linux phone desktop

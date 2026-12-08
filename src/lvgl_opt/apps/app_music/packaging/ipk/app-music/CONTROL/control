@@ -1,0 +1,7 @@
+Package: app-music
+Version: 1.0.14
+Architecture: arm
+Maintainer: LILYGO
+Section: sound
+Priority: optional
+Description: Maximized ALSA WAV player for the Linux phone desktop

@@ -1,0 +1,2 @@
+name: LVGL_PHONE_GESTURE
+desc: Lightweight evdev gesture daemon for the LVGL phone launcher

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Battery
+Comment=Battery charge, health and power monitor
+Exec=app_battery -b WAYLAND -m
+TryExec=app_battery
+Icon=app-battery
+Terminal=false
+Categories=System;Monitor;

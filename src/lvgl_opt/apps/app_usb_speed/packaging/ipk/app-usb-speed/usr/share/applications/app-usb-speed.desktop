@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=USB Speed
+Name[zh_CN]=USB 读写测速
+Comment=Measure sequential USB storage read and write speed
+Exec=/usr/bin/app_usb_speed -b WAYLAND -m
+TryExec=/usr/bin/app_usb_speed
+Icon=/usr/share/icons/hicolor/256x256/apps/app-usb-speed.png
+Terminal=false
+StartupNotify=false
+Categories=Utility;System;

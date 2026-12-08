@@ -1,0 +1,8 @@
+Package: app-camera
+Version: 1.0.11
+Architecture: arm
+Maintainer: LILYGO
+Section: graphics
+Priority: optional
+Description: Fullscreen LVGL libcamera application for fixed-focus and AF IMX219 cameras
+

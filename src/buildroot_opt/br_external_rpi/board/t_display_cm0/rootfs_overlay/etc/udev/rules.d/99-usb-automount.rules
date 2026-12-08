@@ -1,0 +1,9 @@
+# Probe USB disks and partitions, including filesystems without a partition table.
+ACTION=="add", SUBSYSTEM=="block", SUBSYSTEMS=="usb", IMPORT{builtin}="blkid"
+
+# Mount each filesystem immediately at /mnt/usb/<kernel-device-name>.
+# Delegate mounting to systemd; udev workers must not mount filesystems directly.
+# Bind the mount to the device lifetime and detach it when the device disappears.
+# Skip external fsck helpers, which may not be installed in the embedded image.
+# Unplug cleanup cannot preserve unwritten data: use normal umount before removal.
+ACTION=="add", SUBSYSTEM=="block", SUBSYSTEMS=="usb", ENV{ID_FS_USAGE}=="filesystem", TAG+="systemd", RUN{program}+="/usr/bin/systemd-mount --no-block --automount=no --bind-device --collect --fsck=no --property=LazyUnmount=yes /dev/%k /mnt/usb/%k"
