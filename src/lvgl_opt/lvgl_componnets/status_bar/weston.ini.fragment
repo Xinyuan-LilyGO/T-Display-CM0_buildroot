@@ -1,0 +1,10 @@
+[core]
+shell=desktop-shell.so
+
+[shell]
+client=/usr/bin/lvgl_status_bar -H 40
+panel-position=top
+locking=false
+animation=none
+startup-animation=none
+

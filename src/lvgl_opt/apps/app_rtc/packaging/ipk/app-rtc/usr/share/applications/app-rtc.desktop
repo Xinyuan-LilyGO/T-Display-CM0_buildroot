@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=RTC
+Name[zh_CN]=实时时钟
+Comment=Hardware clock, date and system time synchronization
+Exec=/usr/bin/app_rtc -b WAYLAND -m
+TryExec=/usr/bin/app_rtc
+Icon=/usr/share/icons/hicolor/256x256/apps/app-rtc.png
+Terminal=false
+StartupNotify=false
+Categories=Utility;System;

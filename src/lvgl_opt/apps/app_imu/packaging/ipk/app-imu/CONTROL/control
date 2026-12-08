@@ -1,0 +1,8 @@
+Package: app-imu
+Version: 1.0.3
+Architecture: arm
+Maintainer: LILYGO
+Section: graphics
+Priority: optional
+Description: Fullscreen LVGL imu application
+

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Battery
+Comment=Battery charge, health and power monitor
+Exec=/usr/bin/app_battery -b WAYLAND -m
+TryExec=/usr/bin/app_battery
+Icon=/usr/share/icons/hicolor/256x256/apps/app-battery.png
+Terminal=false
+StartupNotify=false
+Categories=System;Monitor;

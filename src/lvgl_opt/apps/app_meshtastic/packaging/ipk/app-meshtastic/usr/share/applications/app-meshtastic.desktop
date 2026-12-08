@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Meshtastic
+Comment=Meshtastic client for meshtasticd
+Exec=/usr/bin/app_meshtastic -b WAYLAND -m
+TryExec=/usr/bin/app_meshtastic
+Icon=/usr/share/icons/hicolor/256x256/apps/app-meshtastic.png
+Terminal=false
+StartupNotify=false
+Categories=Network;Utility;

@@ -1,0 +1,7 @@
+Package: app-rtc
+Version: 1.0.0
+Architecture: arm
+Maintainer: LILYGO
+Section: utility
+Priority: optional
+Description: LVGL hardware RTC clock, date and system time synchronization

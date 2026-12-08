@@ -1,0 +1,5 @@
+/build*/
+/tests/build*/
+/packaging/ipk/dist/
+/packaging/ipk/app-ble/usr/bin/
+*.ppm

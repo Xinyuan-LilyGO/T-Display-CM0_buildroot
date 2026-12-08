@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GNSS
+Name[zh_CN]=卫星定位
+Comment=GNSS position and satellite fix monitor
+Exec=app_gnss -b WAYLAND -m
+TryExec=app_gnss
+Icon=app-gnss
+Terminal=false
+Categories=Utility;System;

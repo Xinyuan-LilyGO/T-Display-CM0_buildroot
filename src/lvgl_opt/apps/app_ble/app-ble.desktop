@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=BLE
+Comment=Bluetooth Low Energy phone data transfer
+Exec=/usr/bin/app_ble -b WAYLAND -m
+TryExec=/usr/bin/app_ble
+Icon=/usr/share/icons/hicolor/256x256/apps/app-ble.png
+Terminal=false
+StartupNotify=false
+Categories=Network;Utility;

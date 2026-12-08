@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Template
+Name[zh_CN]=界面模板
+Comment=Simple LVGL application template
+Exec=/usr/bin/app_template -b WAYLAND -m
+TryExec=/usr/bin/app_template
+Icon=/usr/share/icons/hicolor/256x256/apps/app-template.png
+Terminal=false
+Categories=Utility;

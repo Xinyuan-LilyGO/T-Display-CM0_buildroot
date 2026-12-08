@@ -1,0 +1,18 @@
+[Unit]
+Description=Meshtastic daemon
+# CM0 uses General.MACAddressSource: wlan0. Wait for the interface to exist,
+# not for Wi-Fi association, DHCP, DNS, or Internet access.
+Requires=sys-subsystem-net-devices-wlan0.device
+After=network.target sys-subsystem-net-devices-wlan0.device
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/meshtasticd --fsdir=/var/lib/meshtasticd
+WorkingDirectory=/var/lib/meshtasticd
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

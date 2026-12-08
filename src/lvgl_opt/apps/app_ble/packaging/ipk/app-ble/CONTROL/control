@@ -1,0 +1,7 @@
+Package: app-ble
+Version: 1.0.2
+Architecture: arm
+Maintainer: LILYGO
+Section: net
+Priority: optional
+Description: LVGL BLE peripheral with Nordic UART phone data transfer

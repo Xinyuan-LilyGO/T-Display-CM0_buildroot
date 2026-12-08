@@ -1,0 +1,109 @@
+// Exercise the upstream getLine/constructor/destructor bodies with fake gpiod.
+#include <cassert>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using pin_size_t = unsigned;
+constexpr int R_OK = 4, SysGPIO = 0, LogDebug = 0;
+constexpr int GPIOD_LINE_REQUEST_DIRECTION_AS_IS = 0;
+int access(const char *, int) { return 0; }
+void log(int, int, const char *, ...) {}
+struct dirent { char d_name[32]; };
+int chip_dir_filter(const dirent *) { return 0; }
+int alphasort(const dirent **, const dirent **) { return 0; }
+int scandir(const char *, dirent ***, int (*)(const dirent *),
+            int (*)(const dirent **, const dirent **)) { return 0; }
+
+struct gpiod_chip { int closes = 0; int lines = 0; };
+std::vector<gpiod_chip *> chips;
+int double_closes = 0, live_line_closes = 0, releases = 0;
+gpiod_chip *gpiod_chip_open(const char *) {
+    auto *chip = new gpiod_chip;
+    chips.push_back(chip);
+    return chip;
+}
+gpiod_chip *chip_open_by_name(const char *name) { return gpiod_chip_open(name); }
+const char *gpiod_chip_label(gpiod_chip *) { return "gpiochip0"; }
+void gpiod_chip_close(gpiod_chip *chip) {
+    // Keep a tombstone so a second close is reported deterministically.
+    if(chip->closes++) ++double_closes;
+    if(chip->lines) ++live_line_closes;
+}
+const char *consumer = "portduino-test";
+
+#if GPIOD_V == 2
+struct gpiod_line_request { gpiod_chip *chip; };
+#define gpiod_line gpiod_line_request
+struct gpiod_line_settings {};
+struct gpiod_line_config {};
+struct gpiod_request_config {};
+int gpiod_chip_get_line_offset_from_name(gpiod_chip *, const char *) { return 25; }
+gpiod_line_settings *gpiod_line_settings_new() { return new gpiod_line_settings; }
+void gpiod_line_settings_set_direction(gpiod_line_settings *, int) {}
+gpiod_line_config *gpiod_line_config_new() { return new gpiod_line_config; }
+int gpiod_line_config_add_line_settings(gpiod_line_config *, const unsigned *, int, gpiod_line_settings *) { return 0; }
+gpiod_request_config *gpiod_request_config_new() { return new gpiod_request_config; }
+void gpiod_request_config_set_consumer(gpiod_request_config *, const char *) {}
+gpiod_line_request *gpiod_chip_request_lines(gpiod_chip *chip, gpiod_request_config *, gpiod_line_config *) {
+    assert(!chip->closes);
+    ++chip->lines;
+    return new gpiod_line_request{chip};
+}
+void gpiod_request_config_free(gpiod_request_config *p) { delete p; }
+void gpiod_line_config_free(gpiod_line_config *p) { delete p; }
+void gpiod_line_settings_free(gpiod_line_settings *p) { delete p; }
+void gpiod_line_request_release(gpiod_line_request *line) {
+    --line->chip->lines;
+    ++releases;
+    delete line;
+}
+#define gpiod_line_release gpiod_line_request_release
+#else
+struct gpiod_line { gpiod_chip *chip; };
+struct gpiod_line_request_config { const char *consumer; int mode; int flags; };
+gpiod_line *gpiod_chip_get_line(gpiod_chip *chip, int) {
+    ++chip->lines;
+    return new gpiod_line{chip};
+}
+gpiod_line *gpiod_chip_find_line(gpiod_chip *chip, const char *) { return gpiod_chip_get_line(chip, 25); }
+int gpiod_line_request(gpiod_line *, gpiod_line_request_config *, int) { return 0; }
+void gpiod_line_release(gpiod_line *line) {
+    --line->chip->lines;
+    ++releases;
+    delete line;
+}
+#endif
+
+struct GPIOPin { GPIOPin(pin_size_t, const char *) {} };
+class LinuxGPIOPin : public GPIOPin {
+    struct gpiod_line *line;
+    struct gpiod_chip *chip;
+    unsigned offset;
+    gpiod_line *getLine(const char *, const char *);
+    gpiod_line *getLine(const char *, int);
+public:
+    LinuxGPIOPin(pin_size_t, const char *, const char *, const char *);
+    LinuxGPIOPin(pin_size_t, const char *, int, const char *);
+    ~LinuxGPIOPin();
+};
+
+@METHODS@
+
+int main() {
+    {
+        LinuxGPIOPin named(25, "gpiochip0", "GPIO25", nullptr);
+        LinuxGPIOPin numbered(24, "gpiochip0", 24, "GPIO24");
+    }
+    bool ok = double_closes == 0 && live_line_closes == 0 && releases == 2 && chips.size() == 2;
+    for(auto *chip : chips) {
+        ok = ok && chip->closes == 1 && chip->lines == 0;
+        delete chip;
+    }
+    std::printf("gpiod v%d: %s (duplicate closes=%d, closes before line release=%d, releases=%d)\n",
+                GPIOD_V, ok ? "PASS" : "FAIL", double_closes, live_line_closes, releases);
+    return ok ? 0 : 1;
+}

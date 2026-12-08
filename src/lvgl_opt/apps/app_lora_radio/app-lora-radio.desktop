@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=LoRa Radio
+Name[zh_CN]=LoRa Radio
+Comment=RadioLib LR2021 LoRa packet monitor
+Exec=/usr/bin/radio-start -- /usr/bin/app_lora_radio -b WAYLAND -m
+TryExec=/usr/bin/radio-start
+Icon=/usr/share/icons/hicolor/256x256/apps/app-lora-radio.png
+Terminal=false
+StartupNotify=false
+Categories=Network;Utility;

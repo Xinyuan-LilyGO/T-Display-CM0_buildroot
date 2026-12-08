@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=network
+Name[zh_CN]=有线网口测试
+Comment=Check wired Ethernet link and IPv4 configuration
+Comment[zh_CN]=检测有线网口链路和 IPv4 配置
+Exec=/usr/bin/app_network -b WAYLAND -m
+TryExec=/usr/bin/app_network
+Icon=/usr/share/icons/hicolor/256x256/apps/app-network.png
+Terminal=false
+StartupNotify=false
+Categories=Network;Utility;System;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Keyboard
+Comment=Full-screen text input
+Exec=app_keyboard -b WAYLAND -f
+TryExec=app_keyboard
+Terminal=false
+Categories=Utility;

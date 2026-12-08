@@ -1,0 +1,7 @@
+Package: app-gnss
+Version: 1.0.0
+Architecture: arm
+Maintainer: LILYGO
+Section: utility
+Priority: optional
+Description: LVGL GNSS satellite positioning monitor

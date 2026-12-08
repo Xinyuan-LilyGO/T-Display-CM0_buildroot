@@ -1,0 +1,6 @@
+# Add custom package Config.in files here as packages are introduced.
+menu "CM0 custom packages"
+
+source "$BR2_EXTERNAL_CM0LITE_PATH/package/weston-rotate-control/Config.in"
+source "$BR2_EXTERNAL_CM0LITE_PATH/package/weston-idle-power/Config.in"
+endmenu

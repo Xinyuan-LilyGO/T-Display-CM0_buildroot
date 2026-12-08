@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=IMU Monitor
+Name[zh_CN]=IMU 传感器
+Comment=Live accelerometer and gyroscope monitor
+Exec=app_imu -b WAYLAND -m
+TryExec=app_imu
+Terminal=false
+Categories=Utility;System;

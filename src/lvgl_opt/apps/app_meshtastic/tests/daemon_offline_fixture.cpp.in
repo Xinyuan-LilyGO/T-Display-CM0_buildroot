@@ -1,0 +1,150 @@
+#include "PortduinoSocketCompat.h"
+#include "PointerQueue.h"
+#include <atomic>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <thread>
+#include <vector>
+#ifndef _WIN32
+#include <arpa/inet.h>
+#include <signal.h>
+#endif
+#define CHECK(expr) do { if (!(expr)) { std::fprintf(stderr, "Failed: %s\n", #expr); std::exit(1); } } while (0)
+#define LOG_DEBUG(...) ((void)0)
+#define LOG_WARN(...) ((void)0)
+namespace concurrency { struct Lock {}; struct LockGuard { explicit LockGuard(Lock *) {} }; }
+struct WiFiClient {
+    int psock, ready = -1, errorCode = -1;
+    explicit WiFiClient(int);
+    int available(); int read(); void stop(); uint8_t connected();
+};
+@WIFI_METHODS@
+
+struct Pair {
+    int peer, server;
+    Pair() {
+        portduinoSocketsInit();
+        int listener = static_cast<int>(::socket(AF_INET, SOCK_STREAM, 0));
+        CHECK(listener != -1);
+        sockaddr_in addr{}; addr.sin_family = AF_INET; addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        CHECK(::bind(listener, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) == 0);
+        CHECK(::listen(listener, 1) == 0);
+        socklen_t len = sizeof(addr);
+        CHECK(::getsockname(listener, reinterpret_cast<sockaddr *>(&addr), &len) == 0);
+        peer = static_cast<int>(::socket(AF_INET, SOCK_STREAM, 0)); CHECK(peer != -1);
+        CHECK(::connect(peer, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) == 0);
+        server = static_cast<int>(::accept(listener, nullptr, nullptr)); CHECK(server != -1);
+        portduino_socket_close(listener);
+    }
+    void end() { portduino_socket_close(peer); peer = -1; }
+    ~Pair() { if (peer != -1) portduino_socket_close(peer); }
+};
+static void wait_readable(int fd) {
+    fd_set fds; FD_ZERO(&fds); FD_SET(static_cast<portduino_socket_t>(fd), &fds);
+    timeval timeout{2, 0}; CHECK(::select(fd + 1, &fds, nullptr, nullptr, &timeout) == 1);
+}
+struct meshtastic_MeshPacket { uint32_t id; };
+struct MeshService {
+    enum { STATE_DISCONNECTED, STATE_BLE, STATE_WIFI, STATE_SERIAL, STATE_PACKET, STATE_HTTP, STATE_ETH };
+    int api_state = STATE_WIFI, fromNumChanged = 0;
+    PointerQueue<meshtastic_MeshPacket> toPhoneQueue{4};
+    std::atomic<uint32_t> fromNum{0};
+    std::vector<uint32_t> released;
+    void releaseToPool(meshtastic_MeshPacket *p) { CHECK(p); released.push_back(p->id); delete p; }
+    meshtastic_MeshPacket *getForPhone() { return toPhoneQueue.dequeuePtr(0); }
+    @RETURN_METHOD@
+} *service;
+void releaseFilesManifest(std::vector<int> &v) { v.clear(); }
+struct PhoneAPI {
+    enum { STATE_SEND_NOTHING, STATE_SEND_PACKETS, REPLAY_PHASE_IDLE = 0 };
+    enum { TYPE_BLE, TYPE_WIFI, TYPE_SERIAL, TYPE_PACKET, TYPE_HTTP, TYPE_ETH };
+    int state = STATE_SEND_PACKETS, api_type = TYPE_WIFI;
+    meshtastic_MeshPacket *packetForPhone = nullptr;
+    concurrency::Lock nodeInfoMutex;
+    int fromRadioScratch = 0, toRadioScratch = 0, nodeInfoForPhone = 0;
+    std::vector<int> nodeInfoQueue, replayQueue, replayPositionOrder, replayTelemetryOrder, replayEnvironmentOrder,
+        replayStatusOrder, filesManifest, lastPortNumToRadio;
+    int replayPositionIndex = 0, replayTelemetryIndex = 0, replayEnvironmentIndex = 0, replayStatusIndex = 0,
+        replayPhase = 0, fromRadioNum = 0, config_nonce = 0, config_state = 0;
+    bool pauseBluetoothLogging = false, heartbeatReceived = false;
+    void resetReadIndex() {} void unobserve(int *) {} void onConnectionChanged(bool) {}
+    void releaseQueueStatusPhonePacket() {} void releaseMqttClientProxyPhonePacket() {} void releaseClientNotification() {}
+    void releasePhonePacket() { if (packetForPhone) service->releaseToPool(packetForPhone); packetForPhone = nullptr; }
+    void close();
+};
+@CLOSE_METHOD@
+static uint32_t millis() { return 1; }
+struct Throttle { static bool isWithinTimespanMs(uint32_t, uint32_t) { return true; } };
+constexpr unsigned HEADER_LEN = 4, STREAM_WRITE_BUDGET_MSEC = 100;
+struct StreamAPI : PhoneAPI {
+    bool canWrite = true;
+    uint8_t txBuf[512]{};
+    WiFiClient *stream;
+    int consumed = 0;
+    explicit StreamAPI(WiFiClient *s) : stream(s) {}
+    int32_t readStream() { while (stream->available()) stream->read(); return 250; }
+    void checkConnectionTimeout() {}
+    virtual bool finishPendingFrame() = 0;
+    size_t getFromRadio(uint8_t *) { auto p = service->getForPhone(); if (!p) return 0; ++consumed; service->releaseToPool(p); return 1; }
+    bool emitTxBuffer(size_t) { return true; }
+    bool writeStream(); int32_t runOncePart();
+};
+@WRITE_METHOD@
+@RUN_METHOD@
+template <typename T> struct ServerAPI : StreamAPI {
+    T &client;
+    bool enabled = true;
+    concurrency::Lock streamLock;
+    struct Writer { bool finishPendingFrame(T &) { return true; } } frameWriter;
+    explicit ServerAPI(T &c) : StreamAPI(&c), client(c) {}
+    void close() { client.stop(); PhoneAPI::close(); }
+    bool finishPendingFrame() override;
+};
+@CHECK_METHOD@
+
+int main(int argc, char **argv) {
+    CHECK(argc == 2);
+    MeshService mesh; service = &mesh;
+    if (!std::strcmp(argv[1], "eof")) {
+        for (int round = 0; round < 10; ++round) {
+            Pair pair; WiFiClient client(pair.server);
+            for (int i = 0; i < 3; ++i) { CHECK(!client.available()); CHECK(client.connected()); }
+            uint8_t bytes[] = {0x94, 0xc3, 0};
+            CHECK(portduino_socket_write(pair.peer, bytes, sizeof(bytes)) == sizeof(bytes));
+            pair.end(); wait_readable(pair.server);
+            for (uint8_t b : bytes) { CHECK(client.available()); CHECK(client.connected()); CHECK(client.read() == b); }
+            wait_readable(pair.server); CHECK(client.available() == 0); CHECK(!client.connected());
+            for (int i = 0; i < 3; ++i) { CHECK(client.available() == 0); CHECK(!client.connected()); }
+            client.stop();
+        }
+        puts("PASS: idle connection, buffered bytes before EOF, sticky EOF and 10 reconnects");
+    } else if (!std::strcmp(argv[1], "drain")) {
+        for (uint32_t round = 0; round < 10; ++round) {
+            Pair pair; WiFiClient client(pair.server); ServerAPI<WiFiClient> api(client);
+            pair.end(); wait_readable(pair.server);
+            for (uint32_t i = 0; i < 2; ++i) CHECK(mesh.toPhoneQueue.enqueue(new meshtastic_MeshPacket{round*2+i}, 0));
+            api.runOncePart();
+            CHECK(api.consumed == 0); CHECK(!api.canWrite); CHECK(!api.enabled);
+            Pair reopened; WiFiClient next(reopened.server); ServerAPI<WiFiClient> newAPI(next);
+            newAPI.runOncePart(); CHECK(newAPI.consumed == 2); CHECK(mesh.toPhoneQueue.isEmpty());
+            newAPI.close();
+        }
+        puts("PASS: 10 close/send-two/reopen cycles preserve queued messages");
+    } else if (!std::strcmp(argv[1], "prefetch")) {
+        for (uint32_t i = 0; i < 10; ++i) {
+            PhoneAPI api; api.packetForPhone = new meshtastic_MeshPacket{i};
+            api.close(); api.close(); CHECK(!api.packetForPhone);
+            auto p = mesh.getForPhone(); CHECK(p && p->id == i); mesh.releaseToPool(p);
+            CHECK(mesh.toPhoneQueue.isEmpty());
+        }
+        for (uint32_t i = 0; i < 4; ++i) CHECK(mesh.toPhoneQueue.enqueue(new meshtastic_MeshPacket{20+i}, 0));
+        PhoneAPI api; api.packetForPhone = new meshtastic_MeshPacket{19}; api.close(); api.close();
+        CHECK(mesh.released.back() == 19); CHECK(mesh.released.size() == 11);
+        for (uint32_t i = 0; i < 4; ++i) { auto p = mesh.getForPhone(); CHECK(p && p->id == 20+i); mesh.releaseToPool(p); }
+        CHECK(mesh.toPhoneQueue.isEmpty()); CHECK(mesh.fromNum == 10);
+        puts("PASS: prefetched packets returned, repeated close safe, bounded full-queue cleanup");
+    } else CHECK(false);
+}

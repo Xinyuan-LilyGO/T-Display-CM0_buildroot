@@ -1,0 +1,18 @@
+[Unit]
+Description=CM0-LITE GEK100 pulse-counted soft power button
+After=systemd-udevd.service
+
+[Service]
+Type=simple
+Environment=GPIO_CHIP=/dev/gpiochip0 BUTTON_GPIO=16 REQUIRED_PULSES=25 MAX_GAP_MS=300
+EnvironmentFile=-/etc/default/cm0-power-button
+ExecStart=/usr/local/sbin/cm0-power-button --chip ${GPIO_CHIP} --line ${BUTTON_GPIO} --pulses ${REQUIRED_PULSES} --max-gap-ms ${MAX_GAP_MS}
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

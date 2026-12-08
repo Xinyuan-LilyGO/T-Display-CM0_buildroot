@@ -1,0 +1,1 @@
+/* Cursor objects are only opaque pointers in the touch driver. */

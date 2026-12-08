@@ -1,0 +1,12 @@
+config BR2_PACKAGE_LVGL_PHONE_GESTURE
+	bool "lvgl-phone-gesture"
+	depends on BR2_USE_MMU
+	depends on BR2_INIT_SYSTEMD
+	depends on BR2_PACKAGE_LVGL_PHONE_LAUNCHER
+	help
+	  Lightweight bottom-edge swipe detector for the LVGL phone launcher.
+	  It passively reads a Linux evdev touchscreen and sends HOME commands
+	  to the launcher's Unix datagram control socket.
+
+comment "lvgl-phone-gesture requires systemd and lvgl-phone-launcher"
+	depends on !BR2_INIT_SYSTEMD || !BR2_PACKAGE_LVGL_PHONE_LAUNCHER

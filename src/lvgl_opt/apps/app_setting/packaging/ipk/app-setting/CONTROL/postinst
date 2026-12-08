@@ -1,0 +1,32 @@
+#!/bin/sh
+
+# Package managers set IPKG_INSTROOT while creating an offline root filesystem.
+if [ -z "${IPKG_INSTROOT:-}" ]; then
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+    fi
+
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+    fi
+
+    if ! command -v wpa_cli >/dev/null 2>&1; then
+        echo "Warning: wpa_cli is missing; Wi-Fi settings require wpa_supplicant tools."
+    fi
+
+    if ! command -v bluetoothctl >/dev/null 2>&1; then
+        echo "Warning: bluetoothctl is missing; Bluetooth settings require BlueZ CLI tools."
+    fi
+
+    if ! command -v busctl >/dev/null 2>&1; then
+        echo "Warning: busctl is missing; Bluetooth state and device detection may use legacy fallbacks."
+    fi
+
+    if ! command -v udhcpc >/dev/null 2>&1; then
+        echo "Warning: udhcpc is missing; ensure another DHCP service manages the Wi-Fi interface."
+    fi
+
+    echo "Settings installed. Restart the LVGL launcher to refresh its app list."
+fi
+
+exit 0

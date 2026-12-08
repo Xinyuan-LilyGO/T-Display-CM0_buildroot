@@ -1,0 +1,17 @@
+[Unit]
+Description=LVGL Phone Launcher
+Requires=weston.service
+After=weston.service
+
+[Service]
+Type=simple
+User=root
+Environment=XDG_RUNTIME_DIR=/run/weston
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStartPre=/bin/sh -c 'i=0; while [ ! -S /run/weston/wayland-0 ]; do i=$((i+1)); [ "$i" -ge 50 ] && exit 1; sleep 0.2; done'
+ExecStart=/usr/bin/lvgl_phone_launcher -b WAYLAND -m
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

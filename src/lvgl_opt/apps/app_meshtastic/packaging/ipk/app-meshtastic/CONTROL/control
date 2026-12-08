@@ -1,0 +1,7 @@
+Package: app-meshtastic
+Version: 1.1.6
+Architecture: arm
+Maintainer: LILYGO
+Section: net
+Priority: optional
+Description: LVGL Meshtastic client for meshtasticd TCP API

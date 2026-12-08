@@ -1,0 +1,7 @@
+Package: app-keyboard
+Version: 1.0.0
+Architecture: arm
+Maintainer: LILYGO
+Section: utils
+Priority: optional
+Description: Fullscreen landscape LVGL text input application for the external keyboard

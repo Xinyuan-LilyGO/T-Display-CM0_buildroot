@@ -1,0 +1,14 @@
+[Unit]
+Description=Touch Gesture Service
+After=systemd-udev-trigger.service weston.service lvgl-phone-launcher.service
+Wants=weston.service lvgl-phone-launcher.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/touch_gesture
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

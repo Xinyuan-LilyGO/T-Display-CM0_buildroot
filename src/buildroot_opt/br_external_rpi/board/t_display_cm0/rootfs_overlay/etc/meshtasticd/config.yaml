@@ -1,0 +1,54 @@
+# Meshtasticd draft configuration for the T-Display CM0 / onboard LR2021.
+#
+# The SPI, reset, busy, power and LR2021 DIO values come from this project's
+# existing board driver and the T-Display CM0 schematic.
+General:
+  MACAddressSource: wlan0
+  APIPort: 4403
+Lora:
+  Module: lr2021
+  spidev: spidev0.0
+  spiSpeed: 1000000
+
+  # CM0_SPI_CS -> GPIO8.  gpioinfo reports this line as the kernel consumer
+  # "spi0 CS0", so leave Lora.CS unset and let spidev drive hardware CS0.
+
+  Busy:
+    pin: 24
+    gpiochip: 0
+    line: 24
+  Reset:
+    pin: 7
+    gpiochip: 0
+    line: 7
+
+  # LORA_IRQ -> GPIO25 -> gpiochip0 line 25.
+  IRQ:
+    pin: 25
+    gpiochip: 0
+    line: 25
+
+  # LORA_PCTL drives the RT9080 EN input through 1K; the schematic shows a
+  # 10K pulldown, so this is active-high and the rail defaults off.
+  # The current board HAL maps this net to gpiochip1 line 13.
+  Enable_Pins:
+    - pin: 13
+      gpiochip: 1
+      line: 13
+
+  DIO3_TCXO_VOLTAGE: 3.0
+  IRQ_DIO_NUM: 11
+  LR2021_MAX_POWER: 19
+  LR2021_MAX_POWER_HF: 10
+
+  # Derived from the current board driver's LR2021 switch setup:
+  # DIO6 is RX_HF and DIO7 is TX_HF.
+  # Verify these levels against the board revision before transmitting.
+  rfswitch_table:
+    pins: [DIO6, DIO7]
+    MODE_STBY: [LOW, LOW]
+    MODE_RX: [LOW, LOW]
+    MODE_TX: [LOW, LOW]
+    MODE_RX_HF: [HIGH, LOW]
+    MODE_TX_HF: [LOW, HIGH]
+

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Cellular
+Name[zh_CN]=电话卡
+Comment=Read SIM card and modem information
+Exec=/usr/bin/app_cellular -b WAYLAND -m
+TryExec=/usr/bin/app_cellular
+Icon=/usr/share/icons/hicolor/256x256/apps/app-cellular.png
+Terminal=false
+StartupNotify=false
+Categories=System;Utility;

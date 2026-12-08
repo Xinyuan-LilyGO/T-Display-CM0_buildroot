@@ -1,0 +1,19 @@
+[Unit]
+Description=CM0-LITE BQ27220 low battery shutdown
+After=local-fs.target
+
+[Service]
+Type=simple
+Environment=BQ27220_PATH=/sys/class/power_supply/bq27220-0 BQ25896_PATH=/sys/class/power_supply/bq25890-charger-0 LOW_BATTERY_MV=3600 LOW_BATTERY_SAMPLES=3 SAMPLE_INTERVAL_SEC=5
+EnvironmentFile=-/etc/default/low-battery-shutdown
+ExecStart=/usr/local/sbin/low-battery-shutdown --bq27220-path ${BQ27220_PATH} --bq25896-path ${BQ25896_PATH} --threshold-mv ${LOW_BATTERY_MV} --samples ${LOW_BATTERY_SAMPLES} --interval-sec ${SAMPLE_INTERVAL_SEC}
+Restart=on-failure
+RestartSec=5s
+User=root
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

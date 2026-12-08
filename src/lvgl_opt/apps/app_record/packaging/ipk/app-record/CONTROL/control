@@ -1,0 +1,7 @@
+Package: app-record
+Version: 1.0.12
+Architecture: arm
+Maintainer: LILYGO
+Section: sound
+Priority: optional
+Description: Stereo microphone recorder for the Linux phone desktop

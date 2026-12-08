@@ -1,0 +1,7 @@
+Package: app-network
+Version: 1.2.0
+Architecture: arm
+Maintainer: LILYGO
+Section: network
+Priority: optional
+Description: LVGL wired Ethernet diagnostic and iperf3 throughput test

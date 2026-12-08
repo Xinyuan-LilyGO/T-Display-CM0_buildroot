@@ -1,0 +1,7 @@
+Package: app-battery
+Version: 1.0.0
+Architecture: arm
+Maintainer: LILYGO
+Section: utils
+Priority: optional
+Description: Maximized LVGL battery and charging monitor for BQ27220 and BQ25896 devices

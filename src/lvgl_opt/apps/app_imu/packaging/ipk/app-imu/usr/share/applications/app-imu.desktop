@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Imu
+Name[zh_CN]=IMU
+Comment=Fullscreen imu application
+Exec=/usr/bin/app_imu -b WAYLAND -m
+TryExec=/usr/bin/app_imu
+Icon=/usr/share/icons/hicolor/256x256/apps/app-imu.png
+Terminal=false
+StartupNotify=false
+Categories=Graphics;Photography;

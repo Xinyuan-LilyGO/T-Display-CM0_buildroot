@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Settings
+Comment=Wi-Fi, Bluetooth and device settings
+Exec=/usr/bin/app_setting -b WAYLAND -m
+TryExec=/usr/bin/app_setting
+Icon=/usr/share/icons/hicolor/256x256/apps/app-setting.png
+Terminal=false
+StartupNotify=false
+Categories=Settings;System;

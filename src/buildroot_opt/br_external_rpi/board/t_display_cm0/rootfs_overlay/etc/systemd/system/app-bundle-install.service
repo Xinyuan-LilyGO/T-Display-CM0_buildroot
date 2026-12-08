@@ -1,0 +1,12 @@
+[Unit]
+Description=Install bundled application packages
+After=local-fs.target
+Before=lvgl-phone-launcher.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/install-app-bundle.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

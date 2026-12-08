@@ -1,0 +1,15 @@
+[Unit]
+Description=Set BQ27220 battery capacity
+After=systemd-modules-load.service systemd-udevd.service
+
+[Service]
+Type=oneshot
+ExecStartPre=-/usr/bin/modprobe i2c-dev
+ExecStartPre=/bin/sh -c 'until [ -c /dev/i2c-1 ]; do sleep 0.1; done'
+EnvironmentFile=-/etc/default/batt_capacity_setting
+ExecStart=/usr/local/sbin/bq27220-unbind-set-bind.sh
+RemainAfterExit=yes
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target
