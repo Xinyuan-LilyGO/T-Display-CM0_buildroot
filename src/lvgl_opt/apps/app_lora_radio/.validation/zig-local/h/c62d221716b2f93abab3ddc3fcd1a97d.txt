@@ -1,0 +1,2 @@
+0
+22083 281474978011226 1787025838000000000 bf8b46c4269a59abfa119fa0b1ebac81 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\misc\lv_bidi.c

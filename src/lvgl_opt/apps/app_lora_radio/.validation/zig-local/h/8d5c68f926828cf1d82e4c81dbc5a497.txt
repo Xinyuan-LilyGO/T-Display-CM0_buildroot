@@ -1,0 +1,2 @@
+0
+7388 281474978010433 1787025838000000000 e6661c4d650c04471a7a1ab6caf0f0cf 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\draw\renesas\dave2d\lv_draw_dave2d_label.c

@@ -1,0 +1,2 @@
+0
+22265 281474978010804 1787025838000000000 ea4953dc4a7d2eef19b20ae865806611 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\font\fmt_txt\lv_font_fmt_txt.c

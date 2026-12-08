@@ -1,0 +1,2 @@
+0
+1061 281474978011506 1787025838000000000 cc231dc1ce046436e6ae96399104ceb2 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\property\lv_arc_properties.c

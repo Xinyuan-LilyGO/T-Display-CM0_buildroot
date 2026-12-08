@@ -1,0 +1,2 @@
+0
+693 281474978011523 1787025838000000000 5e899460c5d1de0b1ec6de202241c740 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\property\lv_span_properties.c

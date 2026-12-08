@@ -1,0 +1,2 @@
+0
+45015 281474978011001 1787025838000000000 a5d9229ca73abae8e6152d7728ca9284 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\libs\qrcode\qrcodegen.c

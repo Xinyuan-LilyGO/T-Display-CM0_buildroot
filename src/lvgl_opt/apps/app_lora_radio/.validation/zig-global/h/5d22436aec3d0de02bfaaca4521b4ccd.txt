@@ -1,0 +1,2 @@
+0
+2394 281474978113482 1794988285832655000 4aa3c64e5dc309d880e82cca8305213a 1 libc\mingw\lib-common\api-ms-win-crt-string-l1-1-0.def

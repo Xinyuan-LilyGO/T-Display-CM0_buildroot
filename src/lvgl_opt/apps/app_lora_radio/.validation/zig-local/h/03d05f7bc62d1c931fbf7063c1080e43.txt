@@ -1,0 +1,2 @@
+0
+20600 281474978010427 1787025838000000000 b42ec30fd883cf8eb6d65e3c2bbf8f7c 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\draw\renesas\dave2d\lv_draw_dave2d.c

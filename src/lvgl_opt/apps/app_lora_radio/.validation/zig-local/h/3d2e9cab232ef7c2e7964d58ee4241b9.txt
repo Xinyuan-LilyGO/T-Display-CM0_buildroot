@@ -1,0 +1,2 @@
+0
+15472 281474978010430 1787025838000000000 679671833fce8ef73c8e6d9a371b1826 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\draw\renesas\dave2d\lv_draw_dave2d_border.c

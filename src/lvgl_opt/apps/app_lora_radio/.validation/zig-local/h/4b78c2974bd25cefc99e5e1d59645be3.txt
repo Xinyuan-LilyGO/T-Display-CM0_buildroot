@@ -1,0 +1,2 @@
+0
+74671 281474978011540 1787025838000000000 eeda85a10653a9d3d0014faec4b1607c 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\scale\lv_scale.c

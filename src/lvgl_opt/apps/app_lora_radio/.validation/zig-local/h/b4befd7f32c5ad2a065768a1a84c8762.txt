@@ -1,0 +1,2 @@
+0
+8192 281474978011533 1787025838000000000 1ed10adf96f522a6a85b418d8fa51e3a 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\qrcode\lv_qrcode.c

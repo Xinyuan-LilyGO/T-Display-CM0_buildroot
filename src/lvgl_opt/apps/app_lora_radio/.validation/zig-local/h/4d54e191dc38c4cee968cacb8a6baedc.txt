@@ -1,0 +1,2 @@
+0
+49388 281474978011548 1787025838000000000 e83bea30ac08356d692cedc34ae2ef96 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\span\lv_span.c

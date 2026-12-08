@@ -1,0 +1,2 @@
+0
+8272 281474978011256 1787025838000000000 1cad302c0fb8b9d88c70b1e456479c3d 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\misc\lv_palette.c

@@ -1,0 +1,2 @@
+0
+10592 281474978010593 1787025838000000000 188d787b6b8682baef747c421bdc6710 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\drivers\display\renesas_glcdc\lv_renesas_glcdc.c

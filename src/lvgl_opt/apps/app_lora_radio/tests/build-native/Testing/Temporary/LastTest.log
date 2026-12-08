@@ -1,0 +1,265 @@
+Start testing: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+----------------------------------------------------------
+1/16 Testing: lora_radio_spi_and_lifecycle
+1/16 Test: lora_radio_spi_and_lifecycle
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/backend_test.exe"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_spi_and_lifecycle" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+RadioLib IRQ wakeup, bounded active status checks, masks, cancellation, watchdog, GPIO recovery and TX/RX passed.
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_spi_and_lifecycle" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_spi_and_lifecycle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/16 Testing: lora_radio_reconfigure
+2/16 Test: lora_radio_reconfigure
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "reconfigure"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_reconfigure" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: reconfigure
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_reconfigure" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_reconfigure" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/16 Testing: lora_radio_cancel_tx
+3/16 Test: lora_radio_cancel_tx
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "cancel_tx"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_cancel_tx" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: cancel_tx
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_cancel_tx" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_cancel_tx" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/16 Testing: lora_radio_bad_rx
+4/16 Test: lora_radio_bad_rx
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "bad_rx"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_bad_rx" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: bad_rx
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_bad_rx" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_bad_rx" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/16 Testing: lora_radio_status_error
+5/16 Test: lora_radio_status_error
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "status_error"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_status_error" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: status_error
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_status_error" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_status_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/16 Testing: lora_radio_stats_error
+6/16 Test: lora_radio_stats_error
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "stats_error"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_stats_error" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: stats_error
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_stats_error" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_stats_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/16 Testing: lora_radio_switch_error
+7/16 Test: lora_radio_switch_error
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "switch_error"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_switch_error" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: switch_error
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_switch_error" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_switch_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/16 Testing: lora_radio_tx_cleanup_error
+8/16 Test: lora_radio_tx_cleanup_error
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "tx_cleanup_error"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_tx_cleanup_error" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: tx_cleanup_error
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_tx_cleanup_error" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_tx_cleanup_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/16 Testing: lora_radio_rx_cleanup_error
+9/16 Test: lora_radio_rx_cleanup_error
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "rx_cleanup_error"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_rx_cleanup_error" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: rx_cleanup_error
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_rx_cleanup_error" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_rx_cleanup_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/16 Testing: lora_radio_tx_completion_race
+10/16 Test: lora_radio_tx_completion_race
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "tx_completion_race"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_tx_completion_race" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: tx_completion_race
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_tx_completion_race" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_tx_completion_race" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/16 Testing: lora_radio_missed_irq
+11/16 Test: lora_radio_missed_irq
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "missed_irq"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_missed_irq" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+[lora_radio] RX IRQ=0x00040000 found by SPI status check without GPIO event; processing chip status
+[lora_radio] TX IRQ=0x00080000 found by SPI status check without GPIO event; processing chip status
+Review regression passed: missed_irq
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_missed_irq" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_missed_irq" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/16 Testing: lora_radio_tx_interval
+12/16 Test: lora_radio_tx_interval
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/review_test.exe" "tx_interval"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_tx_interval" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Review regression passed: tx_interval
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_tx_interval" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_tx_interval" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/16 Testing: lora_radio_shutdown
+13/16 Test: lora_radio_shutdown
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/shutdown_test.exe"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_shutdown" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Exit handlers, non-restarted waits and one-shot fallback passed (mock OS).
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_shutdown" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_shutdown" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/16 Testing: lora_radio_hal_cancellation
+14/16 Test: lora_radio_hal_cancellation
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/linux_hal_test.exe"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_hal_cancellation" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+Real Linux HAL cancellation, interrupted delay and power release passed (mock syscalls).
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_hal_cancellation" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_hal_cancellation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/16 Testing: lora_radio_layout_and_actions
+15/16 Test: lora_radio_layout_and_actions
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/ui_test.exe"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_layout_and_actions" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+[Warn]	(0.000, +0)	 lv_init: Object sanity checks are enabled via LV_USE_ASSERT_OBJ which makes LVGL much slower lv_init.c:301
+[Warn]	(0.000, +0)	 lv_init: Style sanity checks are enabled that uses more RAM lv_init.c:305
+Portrait/landscape layout, rotation, TX/RX controls and retry UI passed.
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_layout_and_actions" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_layout_and_actions" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/16 Testing: lora_radio_frame_stall
+16/16 Test: lora_radio_frame_stall
+Command: "D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/display_guard_test.exe"
+Directory: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native
+"lora_radio_frame_stall" start time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+Output:
+----------------------------------------------------------
+[Warn]	(0.000, +0)	 lv_init: Object sanity checks are enabled via LV_USE_ASSERT_OBJ which makes LVGL much slower lv_init.c:301
+[Warn]	(0.000, +0)	 lv_init: Style sanity checks are enabled that uses more RAM lv_init.c:305
+Missing frame callbacks keep timers responsive; drawing resumes safely.
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"lora_radio_frame_stall" end time: Dec 08 09:32 ?D1迆㊣那℅?那㊣??
+"lora_radio_frame_stall" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 08 09:32 ?D1迆㊣那℅?那㊣??

@@ -1,0 +1,2 @@
+0
+87856 281474978010860 1787025838000000000 8dcfacfd018fd84dffe8016aeed8696d 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\image\svg\lv_svg_render.c

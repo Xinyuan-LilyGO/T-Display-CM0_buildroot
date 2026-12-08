@@ -1,0 +1,2 @@
+0
+64685 281474978011436 1787025838000000000 d106aa31ade46709da276674428329e0 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\chart\lv_chart.c

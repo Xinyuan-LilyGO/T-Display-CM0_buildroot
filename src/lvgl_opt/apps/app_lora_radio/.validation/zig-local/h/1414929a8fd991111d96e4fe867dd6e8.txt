@@ -1,0 +1,2 @@
+0
+605 281474978011520 1787025838000000000 d22373df8d06898b2e20a1632f1915b4 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\property\lv_roller_properties.c

@@ -1,0 +1,2 @@
+0
+48934 281474978011572 1787025838000000000 08552c4feb44d9f11ca5484d9bbb9dc8 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\textarea\lv_textarea.c

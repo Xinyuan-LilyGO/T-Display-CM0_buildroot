@@ -1,0 +1,19 @@
+Determining if the include file pthread.h exists failed with the following output:
+Change Dir: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/ncs/toolchains/b620d30767/opt/bin/ninja.exe cmTC_f8d48 && [1/2] Building C object CMakeFiles/cmTC_f8d48.dir/CheckIncludeFile.c.obj
+FAILED: CMakeFiles/cmTC_f8d48.dir/CheckIncludeFile.c.obj 
+D:\ai_pro\ai_lvgl_opt\apps\app_lora_radio\.validation\cc.cmd   -std=gnu99 -MD -MT CMakeFiles/cmTC_f8d48.dir/CheckIncludeFile.c.obj -MF CMakeFiles\cmTC_f8d48.dir\CheckIncludeFile.c.obj.d -o CMakeFiles/cmTC_f8d48.dir/CheckIncludeFile.c.obj -c D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:10: fatal error: 'pthread.h' file not found
+    1 | #include <pthread.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+
+Checking whether the ASM compiler is GNU using "--version" did not match "(GNU assembler)|(GCC)|(Free Software Foundation)":
+clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)
+Target: x86_64-unknown-windows-gnu
+Thread model: posix
+InstalledDir: D:/ai_pro/ai_lvgl_opt/apps/app_lora_radio/tests/build-native/CMakeFiles/3.21.0/CompilerIdASM

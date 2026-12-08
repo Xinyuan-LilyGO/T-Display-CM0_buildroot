@@ -1,0 +1,2 @@
+0
+18957 281474978010900 1787025838000000000 9ce8f8f4661c3c4021895276ec7bd9d9 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\libs\barcode\code128.c

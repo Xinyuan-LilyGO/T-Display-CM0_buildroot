@@ -1,0 +1,13 @@
+prefix=C:/Program Files (x86)/lora_radio_tests
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+Name: lvgl
+Description: Light and Versatile Graphics Library
+URL: https://lvgl.io/
+Version: 9.6.0
+Requires: 
+Requires.private: 
+Cflags: -I${includedir} -DLV_KCONFIG_IGNORE -DLV_CONF_INCLUDE_SIMPLE
+Libs: -L${libdir} -llvgl 
+Libs.private: 

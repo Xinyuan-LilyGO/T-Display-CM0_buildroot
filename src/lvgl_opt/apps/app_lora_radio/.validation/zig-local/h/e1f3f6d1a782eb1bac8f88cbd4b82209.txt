@@ -1,0 +1,2 @@
+0
+538 1688849861007904 1626271823000000000 a1c3b29baf314ce85ae770bc5e5dd21d 0 C:\ncs\toolchains\b620d30767\opt\share\cmake-3.21\Modules\CMakeCCompilerABI.c

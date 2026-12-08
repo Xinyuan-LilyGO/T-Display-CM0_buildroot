@@ -1,0 +1,2 @@
+0
+9191 281474978011339 1787025838000000000 5a5c7e43061e6e33d1b717712b30f3a1 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\others\translation\lv_translation.c

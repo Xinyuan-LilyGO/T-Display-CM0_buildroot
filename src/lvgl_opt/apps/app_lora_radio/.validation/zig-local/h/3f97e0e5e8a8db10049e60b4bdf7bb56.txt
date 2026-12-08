@@ -1,0 +1,2 @@
+0
+548 281474978011525 1787025838000000000 918ba184341575160730df5028e4c82e 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\property\lv_spinner_properties.c

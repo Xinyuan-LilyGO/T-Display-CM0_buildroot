@@ -1,0 +1,2 @@
+0
+935 281474978011524 1787025838000000000 f595f475940d165df20911167da42d27 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\property\lv_spinbox_properties.c

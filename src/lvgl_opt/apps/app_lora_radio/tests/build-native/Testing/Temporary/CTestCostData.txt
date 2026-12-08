@@ -1,0 +1,18 @@
+lora_radio_spi_and_lifecycle 14 0.011308
+lora_radio_layout_and_actions 14 0.0211659
+lora_radio_reconfigure 12 0.0100688
+lora_radio_cancel_tx 12 0.0008422
+lora_radio_bad_rx 12 0.000990025
+lora_radio_status_error 12 0.000980483
+lora_radio_stats_error 12 0.000867958
+lora_radio_switch_error 12 0.000864108
+lora_radio_tx_cleanup_error 12 0.000757133
+lora_radio_rx_cleanup_error 12 0.000756933
+lora_radio_tx_completion_race 11 0.000851409
+lora_radio_missed_irq 10 0.00103358
+lora_radio_tx_interval 6 0.0014947
+lora_radio_wayland_io 2 0.024577
+lora_radio_shutdown 5 0.020035
+lora_radio_hal_cancellation 5 0.0184497
+lora_radio_frame_stall 5 0.035185
+---

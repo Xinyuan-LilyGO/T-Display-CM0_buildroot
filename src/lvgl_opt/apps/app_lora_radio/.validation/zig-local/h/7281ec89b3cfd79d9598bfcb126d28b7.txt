@@ -1,0 +1,2 @@
+0
+47261 281474978153223 1795579289482594400 9a84f6396724841f17d2b693b4609e9a 0 D:\ai_pro\ai_lvgl_opt\apps\app_lora_radio\third_party\RadioLib\src\modules\LR2021\LR2021_config.cpp

@@ -1,0 +1,2 @@
+0
+19692 281474978010814 1787025838000000000 e9a464f1915ca6a5a849d8b21315084e 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\font\freetype\lv_freetype.c

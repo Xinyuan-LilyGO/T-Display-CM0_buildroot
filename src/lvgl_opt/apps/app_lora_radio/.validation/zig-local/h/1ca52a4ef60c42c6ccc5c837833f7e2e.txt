@@ -1,0 +1,2 @@
+0
+24573 281474978011402 1787025838000000000 800527de8b0fd5306df618a6ce070d05 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\arclabel\lv_arclabel.c

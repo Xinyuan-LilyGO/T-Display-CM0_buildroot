@@ -1,0 +1,2 @@
+0
+8945 281474978011526 1787025838000000000 61232a497be74c5c5d6999f034158437 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\property\lv_style_properties.c

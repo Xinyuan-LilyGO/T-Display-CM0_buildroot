@@ -1,0 +1,2 @@
+0
+925 281474978011521 1787025838000000000 94d7f976552be5ea44b63a5b18158116 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\property\lv_scale_properties.c

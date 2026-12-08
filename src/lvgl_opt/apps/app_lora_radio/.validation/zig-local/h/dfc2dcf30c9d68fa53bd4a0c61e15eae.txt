@@ -1,0 +1,2 @@
+0
+14264 281474978011381 1787025838000000000 345d057d7286a804a752eb26323678e1 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\themes\simple\lv_theme_simple.c

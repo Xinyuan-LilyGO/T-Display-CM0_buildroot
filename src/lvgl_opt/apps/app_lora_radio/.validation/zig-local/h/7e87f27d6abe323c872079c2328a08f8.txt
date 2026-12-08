@@ -1,0 +1,2 @@
+0
+24371 281474978011544 1787025838000000000 d8061ae2b229ffa39a67188f7c45601c 0 D:\ai_pro\ai_lvgl_opt\lv_port_linux\lvgl\src\widgets\slider\lv_slider.c
