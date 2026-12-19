@@ -1,3 +1,3 @@
 [submodule "src/buildroot_opt/buildroot"]
 	path = src/buildroot_opt/buildroot
-	url = https://gitlab.com/buildroot.org/buildroot.git
+	url = https://github.com/buildroot/buildroot.git
