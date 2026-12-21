@@ -1,0 +1,78 @@
+diff --git a/src/drivers/wayland/lv_wayland.c b/src/drivers/wayland/lv_wayland.c
+index 34b8af6b4..0544eaa73 100644
+--- a/src/drivers/wayland/lv_wayland.c
++++ b/src/drivers/wayland/lv_wayland.c
+@@ -70,7 +70,6 @@ static void output_mode(void * data, struct wl_output * output, uint32_t flags,
+ static void output_done(void * data, struct wl_output * output);
+ static void output_geometry(void * data, struct wl_output * output, int32_t x, int32_t y, int32_t physical_width,
+                             int32_t physical_height, int32_t subpixel, const char * make, const char * model, int32_t transform);
+-
+ /**********************
+  *  STATIC VARIABLES
+  **********************/
+@@ -244,8 +243,8 @@ static void read_compositor_events_timer_cb(lv_timer_t * timer)
+     }
+     wl_display_read_events(lv_wl_ctx.wl_display);
+     wl_display_dispatch_pending(lv_wl_ctx.wl_display);
++   
+ }
+-
+ static void output_geometry(void * data, struct wl_output * output, int32_t x, int32_t y, int32_t physical_width,
+                             int32_t physical_height,
+                             int32_t subpixel, const char * make, const char * model, int32_t transform)
+@@ -325,7 +324,7 @@ static void handle_global(void * data, struct wl_registry * registry, uint32_t n
+             memset(&ctx->physical_outputs[ctx->wl_output_count], 0, sizeof(lv_wl_output_info_t));
+             struct wl_output * out = wl_registry_bind(registry, name, &wl_output_interface, 1);
+             ctx->physical_outputs[ctx->wl_output_count].wl_output = out;
+-            wl_output_add_listener(out, &output_listener, &ctx->physical_outputs[ctx->wl_output_count].wl_output);
++            wl_output_add_listener(out, &output_listener, &ctx->physical_outputs[ctx->wl_output_count].wl_output);                     
+             ctx->wl_output_count++;
+         }
+     }
+diff --git a/src/drivers/wayland/lv_wayland_xdg_shell.c b/src/drivers/wayland/lv_wayland_xdg_shell.c
+index 6f6f41671..768369c6a 100644
+--- a/src/drivers/wayland/lv_wayland_xdg_shell.c
++++ b/src/drivers/wayland/lv_wayland_xdg_shell.c
+@@ -146,7 +146,9 @@ void lv_wayland_xdg_configure_surface(lv_wl_window_t * window)
+      * configure event */
+     wl_surface_commit(window->body);
+     wl_display_roundtrip(lv_wl_ctx.wl_display);
+-    LV_ASSERT_MSG(window->resize_event.pending, "Failed to receive the xdg_surface configuration event");
++    //LV_ASSERT_MSG(window->resize_event.pending, "Failed to receive the xdg_surface configuration event");
++    LV_ASSERT_MSG(window->resize_event.pending || window->xdg.configured,
++                  "Failed to receive the xdg_surface configuration event");
+ }
+ bool lv_wayland_xdg_is_resize_pending(lv_wl_window_t * window)
+ {
+@@ -189,7 +191,7 @@ static void xdg_surface_handle_configure(void * data, struct xdg_surface * xdg_s
+ {
+     lv_wl_window_t * window = (lv_wl_window_t *)data;
+ 
+-    if(!window->resize_event.requested) {
++    if(!window->resize_event.requested && !window->resize_event.pending) {
+         LV_LOG_TRACE("resize event not requested. ignoring it");
+         window->xdg.configured = true;
+         xdg_surface_ack_configure(xdg_surface, serial);
+@@ -201,6 +203,7 @@ static void xdg_surface_handle_configure(void * data, struct xdg_surface * xdg_s
+     window->resize_event.requested = false;
+     window->resize_event.xdg_surface = xdg_surface;
+     window->resize_event.serial = serial;
++    lv_display_send_event(window->lv_disp, LV_EVENT_REFR_REQUEST, NULL);
+ }
+ 
+ static void xdg_toplevel_handle_configure(void * data, struct xdg_toplevel * xdg_toplevel, int32_t width,
+@@ -220,11 +223,12 @@ static void xdg_toplevel_handle_configure(void * data, struct xdg_toplevel * xdg
+ 
+     window->xdg.configured = false;
+     /* Width and height are already ok, don't resize*/
+-    if(width == lv_wayland_window_get_width(window) &&
++    /*if(width == lv_wayland_window_get_width(window) &&
+        height == lv_wayland_window_get_height(window)) {
+         LV_LOG_TRACE("Window's size is already correct. Ignore resize request");
+         return;
+-    }
++    }*/
++    window->resize_event.pending = false;
+     window->resize_event.requested = true;
+     window->resize_event.width = width ? width : lv_display_get_horizontal_resolution(window->lv_disp);
+     window->resize_event.height = height ? height : lv_display_get_vertical_resolution(window->lv_disp);

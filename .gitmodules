@@ -1,3 +1,6 @@
 [submodule "src/buildroot_opt/buildroot"]
 	path = src/buildroot_opt/buildroot
 	url = https://github.com/buildroot/buildroot.git
+[submodule "src/lvgl_opt/lv_port_linux"]
+	path = src/lvgl_opt/lv_port_linux
+	url = https://github.com/lvgl/lv_port_linux.git
